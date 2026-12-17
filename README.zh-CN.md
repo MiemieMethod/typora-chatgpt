@@ -1,95 +1,54 @@
 # Typora ChatGPT
 
-一个把 ChatGPT 官网 Markdown 阅读风格带到 Typora 里的主题。
+[English](README.md) · **[下载主题 ZIP](https://github.com/MiemieMethod/typora-chatgpt/archive/refs/heads/main.zip)** · [中文示例](sample.zh-CN.md)
 
-[![Typora Theme](https://img.shields.io/badge/Typora-theme-2ea44f?style=flat-square)](https://typora.io/)
-[![CSS](https://img.shields.io/badge/CSS-single%20file-1572B6?style=flat-square)](./typora-chatgpt.css)
-[![License: MIT](https://img.shields.io/badge/License-MIT-black?style=flat-square)](./LICENSE)
+适合中英文、代码与数学公式混排的 Typora 主题。这个分支基于 [Suehn/typora-chatgpt](https://github.com/Suehn/typora-chatgpt)，Windows 参照 Codex 桌面端的对话正文排版，macOS 保留 Suehn 原版的字体设置。
 
-![Typora ChatGPT 主题预览](assets/screenshots/hero.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/windows-zh-CN-dark.png">
+  <img src="assets/screenshots/windows-zh-CN-light.png" alt="Windows 排版示例，包含中英文表格、居中公式、引用和 Python 代码高亮" width="832">
+</picture>
 
-Typora ChatGPT 是一个单 CSS 文件主题，目标是让本地 Typora 的 Markdown 阅读体验尽量贴近 ChatGPT 官网当前的 Markdown 正文效果。它关注正文区域：字体节奏、标题间距、inline code、代码块、引用、链接、来源 pill、任务列表、脚注和响应式表格。
+[浅色预览](assets/screenshots/windows-zh-CN-light.png) · [深色预览](assets/screenshots/windows-zh-CN-dark.png) · [英文示例](sample.md)
 
-![Typora ChatGPT macOS 演示](assets/video/typora-chatgpt-demo.gif)
+## 安装与更新
 
-[下载 MP4 演示视频](assets/video/typora-chatgpt-demo.mp4)
+1. [下载这个分支的 ZIP](https://github.com/MiemieMethod/typora-chatgpt/archive/refs/heads/main.zip) 并解压。
+2. 在 Typora 中打开 **偏好设置 → 外观 → 打开主题文件夹**。各平台的入口可查阅 [Typora 主题指南](https://support.typora.io/About-Themes/)。
+3. 将 **`typora-chatgpt.css` 文件**和 **`typora-chatgpt` 文件夹**一起复制到主题目录。更新时，如果你改过主题，请先备份自己的改动，再替换这两项。
+4. 重启 Typora，在 **主题** 菜单中选择 **Typora Chatgpt**，打开解压目录中的 [sample.zh-CN.md](sample.zh-CN.md) 检查效果。
 
-## 特点
-
-- 不是普通的“聊天风”配色，而是贴近 ChatGPT 官网 Markdown 正文。
-- 使用接近 ChatGPT 的系统字体节奏：16px 正文、26px 行高。
-- 复刻灰色 inline code pill、24px 圆角代码卡和清爽语法色。
-- 引用、任务列表、链接、脚注和来源 pill 都保持 ChatGPT 式克制风格。
-- 窄窗口保留 16-24px 安全边界，避免内容贴边。
-- Markdown pipe table 统一走 WACZ root Markdown 表格模型；当列宽超过阅读区时，只在表格内部横向滚动。
-- 单文件安装，不需要构建、不需要插件、不依赖远程字体。
-
-## 截图
-
-### 主视觉
-
-![Typora ChatGPT 总览](assets/screenshots/hero.png)
-
-### Markdown 全组件展示
-
-![代码、引用、链接、来源和任务列表细节](assets/screenshots/elements.png)
-
-### 响应式逻辑
-
-![桌面宽度和窄窗口表格效果](assets/screenshots/responsive.png)
-
-## 安装
-
-1. 下载本仓库，或下载最新 release ZIP。
-2. 打开 Typora。
-3. 进入 `设置 / Preferences` -> `外观 / Appearance` -> `打开主题文件夹 / Open Theme Folder`。
-4. 把 `typora-chatgpt.css` 复制到主题文件夹。
-5. 重启 Typora。
-6. 在菜单栏选择 `Theme` -> `Typora Chatgpt`。
-
-### macOS 快速安装
-
-```bash
-mkdir -p "$HOME/Library/Application Support/abnerworks.Typora/themes"
-curl -L https://raw.githubusercontent.com/Suehn/typora-chatgpt/main/typora-chatgpt.css \
-  -o "$HOME/Library/Application Support/abnerworks.Typora/themes/typora-chatgpt.css"
-```
-
-执行后重启 Typora。
-
-## 更新
-
-用新版 `typora-chatgpt.css` 覆盖 Typora 主题文件夹中的旧文件，然后重启 Typora。
-
-## 兼容性
-
-已在 macOS 当前 Typora 编辑器 DOM 下测试。主题是纯 CSS，Windows 和 Linux 通常也可使用；如果 Typora 后续大幅调整编辑器 DOM，可能需要同步更新选择器。
-
-## 设计说明
-
-Typora ChatGPT 只关注 Markdown 正文渲染，不复制 ChatGPT 的产品界面、侧边栏、按钮或聊天控件。目标很明确：让 Typora 文档读起来像 ChatGPT 官网里的 Markdown 正文。
-
-响应式表格遵循最新 Scopy WACZ 契约里的同一套逻辑：
-
-- 宽窗口保持桌面内容列宽；
-- 窄窗口保留可读边界；
-- 所有 Markdown pipe table 使用同一套 root Markdown 列宽模型；
-- 当这套模型超过可见阅读宽度时，表格只在自身容器内横向滚动。
-
-Typora 主题本身是纯 CSS，不能像 Scopy WebView 那样运行 JS 测量每列文本长度；未标注的表格单元格使用 ChatGPT root Markdown 的 `sm` 桶。预览夹具或未来 Typora 扩展可以通过 `data-col-size="md"`、`lg`、`xl` 启用更大的 WACZ 桶。
-
-## 文件结构
+CSS 文件与同名资源文件夹应当并列放在主题目录下。
 
 ```text
-typora-chatgpt.css              # 主题文件
-assets/screenshots/             # README 截图
-assets/video/                   # README 演示视频和 GIF
-assets/preview/                 # 本地截图预览页
-sample.md                       # 测试主题用的 Markdown 样例
+themes/
+├── typora-chatgpt.css
+└── typora-chatgpt/
+    ├── sans-sc.woff2
+    ├── sans-jp.woff2
+    ├── sans-kr.woff2
+    ├── serif-sc.woff2
+    └── OFL.txt
 ```
 
-## License
+## 字体与行距
 
-MIT License. See [LICENSE](./LICENSE).
+| 平台 | 正文字号 / 行高 | 字体选择 |
+| --- | --- | --- |
+| Windows | 14px / 22.75px | 英文和数字使用 Segoe UI，代码使用 Consolas。中日韩文字按语言和上下文选字，测试环境中的简体中文正文使用 Noto Sans SC。 |
+| macOS | 16px / 26px | 沿用 Suehn 原版的系统字体和等宽字体顺序，保留标题、表格、代码等元素的字号设置。 |
 
-ChatGPT 是 OpenAI 的商标。本项目是独立 Typora 主题，与 OpenAI 无关联。
+Windows 优先使用本机字体。缺少相应的 Noto 字体时，主题按需读取同名文件夹中的 WOFF2 文件。日文和韩文文件分别覆盖假名和谚文，公式中的中文衬线文字使用 Noto Serif SC。无需联网、安装插件或修改系统字体。
+
+## 公式与表格
+
+- 在公式前后各用一行 `$$`，渲染后的独立公式会居中。与文字同段的行内公式保留在原处。如果 `$x$` 仍显示为源码，请在 **偏好设置 → Markdown** 中启用[行内公式](https://support.typora.io/Math/)，然后重启 Typora。
+- 表格分隔行中的 `:---`、`:---:` 和 `---:` 分别指定左对齐、居中和右对齐。表格或公式过宽时，可在对应区域内横向滚动。
+
+预览图在 Windows 上使用 Chromium 和 Typora 1.14.18 的基础样式渲染。macOS 字体规则已在 Windows 上的 Chromium 和 WebKit 18.2 中与原版 CSS 逐项对照，尚未在 Mac 实机验证。不同系统的符号选字可能有差异。Typora 使用 MathJax，Codex 使用 KaTeX，矩阵间距和公式编号的位置可能略有不同。
+
+## 来源与许可
+
+主题基于 [Suehn 的原作](https://github.com/Suehn/typora-chatgpt)，沿用 [MIT 许可](LICENSE)。随附的 [Noto CJK](https://github.com/notofonts/noto-cjk) 字体单独适用 [SIL 开放字体许可 1.1](typora-chatgpt/OFL.txt)。
+
+本项目由社区独立维护，与 OpenAI 和 Typora 官方无隶属关系。
